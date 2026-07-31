@@ -1,0 +1,26 @@
+{
+  "4521": {
+    "status": "open",
+    "module": "AP",
+    "priority": "high",
+    "summary": "AP invoice generation failing with error APP-FND-01564"
+  },
+  "4522": {
+    "status": "resolved",
+    "module": "GL",
+    "priority": "low",
+    "summary": "GL period close completed after clearing pending journals"
+  },
+  "4523": {
+    "status": "open",
+    "module": "Inventory",
+    "priority": "medium",
+    "summary": "New warehouse staff access request pending approval"
+  },
+  "4524": {
+    "status": "escalated",
+    "module": "AP",
+    "priority": "critical",
+    "summary": "Concurrent program hung for 3 hours, DBA team engaged"
+  }
+}

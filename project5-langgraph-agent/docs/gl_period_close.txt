@@ -1,0 +1,17 @@
+A GL period that appears "stuck" during close is most often caused by one of three things:
+unposted subledger journals still pending transfer from AP, AR, or Inventory; a concurrent
+program (like Journal Import or Create Accounting) still running or hung; or unreconciled
+intercompany balances preventing the period close validation from passing. Start by running
+the "Period Close Exceptions Report" for the relevant ledger — this will list any subledger
+that still has unprocessed transactions blocking the close. Cross-check the concurrent
+manager (Requests > View) for any long-running or errored-out jobs tied to Create Accounting;
+a job stuck in "Running" for several hours is frequently the real blocker, and can be safely
+terminated and resubmitted after confirming no partial commits happened.
+
+Month-end reports running slowly in GL is usually a statistics or indexing issue rather than
+a code problem. If report runtime has degraded significantly compared to prior months, check
+whether the Gather Schema Statistics concurrent program has been run recently against the GL
+schema — stale statistics after a large data load (like month-end journal posting) can cause
+the database's query optimizer to choose inefficient execution plans. Coordinate with the
+DBA team to schedule a stats refresh during a low-usage window, and check the report's actual
+SQL trace if performance doesn't improve after that, as it may need custom indexing.

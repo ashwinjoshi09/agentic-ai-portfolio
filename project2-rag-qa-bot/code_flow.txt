@@ -1,0 +1,86 @@
+******
+Build knowledge base
+******
+
+docs/
+    │
+    ▼
+Read each .txt file
+    │
+    ▼
+Split into ~500-character chunks
+    │
+    ▼
+Assign IDs
+    │
+    ▼
+Add source metadata
+    │
+    ▼
+Generate embeddings (if an embedding function is configured)
+    │
+    ▼
+Store in Chroma collection
+
+******
+Text Retrieval
+******
+
+Text files
+      │
+      ▼
+Split into chunks
+      │
+      ▼
+Create embeddings
+      │
+      ▼
+Store in Chroma
+
+
+
+User Question
+      │
+      ▼
+Convert question to embedding
+      │
+      ▼
+Search vector database
+      │
+      ▼
+Return the most similar chunks
+
+
+
+
+
+ +----------------------+
+                | Oracle EBS Documents |
+                +----------+-----------+
+                           |
+                           ▼
+                  Split into Chunks
+                           |
+                           ▼
+                  Create Embeddings
+                           |
+                           ▼
+                 Chroma Vector Database
+                           ▲
+                           |
+                    Semantic Search
+                           ▲
+                           |
+                   User Question
+                           |
+                           ▼
+                Retrieved Context Chunks
+                           |
+                           ▼
+                  Prompt Construction
+                           |
+                           ▼
+        Groq API (Llama 3.3-70B Versatile)
+                           |
+                           ▼
+                  Grounded Final Answer

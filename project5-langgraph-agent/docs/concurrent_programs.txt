@@ -1,0 +1,16 @@
+When a concurrent program like "Payables Open Interface Import" hangs for an extended period
+(multiple hours with no progress), first check whether it's genuinely stuck versus just slow
+due to volume. Navigate to Concurrent Manager > Administer, and check if the corresponding
+manager (e.g., Standard Manager or a custom manager) shows the request as actively consuming
+CPU/resources at the OS level, or if it's truly idle. A program that shows zero resource
+usage for over 30 minutes is very likely hung and safe to terminate via Requests > Cancel
+Request, followed by resubmission. Before resubmitting, check the log file for any partial
+data commits to avoid duplicate imports — if some invoices were already created before the
+hang, you may need to correct the source data or add exclusion criteria to the next run.
+
+A frequent root cause of recurring hangs on interface/import programs is table locking —
+another session (often a stuck form session left open by a user) holding a lock on the same
+interface table the concurrent program needs to write to. Use a lock monitoring query
+(joining V$LOCK and V$SESSION) to identify blocking sessions, and coordinate with your DBA
+to safely terminate the blocking session if it's confirmed to be an orphaned or idle one,
+rather than killing the concurrent program repeatedly without addressing the underlying cause.

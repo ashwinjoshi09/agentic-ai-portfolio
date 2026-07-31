@@ -1,0 +1,17 @@
+Error APP-FND-01564 typically occurs in Oracle EBS 12.2 when a concurrent program or form
+encounters an unhandled exception while validating invoice distributions. The most common
+root cause is a mismatch between the invoice's distribution set and the active GL period,
+usually because the GL period referenced on the invoice has already been closed or was never
+opened for that operating unit. To resolve, first check the invoice's GL date against
+open periods in General Ledger > Setup > Open/Close Periods. If the period is closed,
+either reopen it temporarily (with appropriate approval) or correct the invoice's GL date
+to fall within an open period. A second common cause is a missing or inactive tax code on
+the invoice line; validate the invoice manually via Payables > Invoices > Invoice Workbench
+and check the Validate button for a more descriptive error message under View > Requests.
+
+Duplicate supplier records in AP usually surface after a data migration or when multiple
+requesters create supplier entries independently without checking for existing ones first.
+Before merging, always confirm which supplier record has active POs, invoices, or payments
+tied to it — that one becomes the "master" record. Use the Supplier Merge concurrent
+program (or the Manage Suppliers UI in R12.2.x) to consolidate transaction history, and
+always run it in a test instance first, since merges are difficult to reverse in production.
